@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><script src="config.js"></script><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>설문</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Josefin+Sans:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--bg:#EFE9DD;--wh:#F8F4EC;--dk:#141414;--cr:#EDE6D6;--gold:#C9B37E;--gold-d:#A8843F;--ts:#3A3833;--tl:#7D776A;--bd:rgba(20,20,20,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,sans-serif;background:var(--bg);color:var(--dk);line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
+.top{background:var(--dk);color:var(--cr);padding:1.1rem 1.25rem}
+.top a{color:var(--cr);text-decoration:none;font:600 .86rem 'Josefin Sans',Pretendard,sans-serif;letter-spacing:.07em;word-spacing:-.2em;white-space:nowrap}
+.top .the{font-size:.66em}
+.wrap{max-width:720px;margin:0 auto;padding:2rem 1.25rem 5rem}
+.hd{background:var(--dk);color:var(--cr);border-radius:18px;padding:2rem 1.75rem;margin-bottom:1.25rem}
+.hd .ses{font:600 .74rem 'Inter Tight',sans-serif;letter-spacing:.14em;color:var(--gold)}
+.hd h1{font-size:1.45rem;line-height:1.4;margin:.5rem 0 0;font-weight:600}
+.hd .dl{margin-top:.8rem;font-size:.85rem;color:rgba(237,230,214,.65)}
+.intro{background:var(--wh);border-radius:14px;padding:1.5rem 1.6rem;white-space:pre-wrap;font-size:.95rem;color:var(--ts);line-height:1.8;margin-bottom:1.25rem;box-shadow:0 1px 2px rgba(20,20,20,.06)}
+.sec{margin:2.2rem 0 .3rem;padding-bottom:.6rem;border-bottom:2px solid var(--dk)}
+.sec h2{font-size:1.15rem;font-weight:700}
+.sec p,.sec-d{margin-top:.35rem;font-size:.9rem;color:var(--ts);white-space:pre-wrap}
+.q{background:var(--wh);border-radius:14px;padding:1.4rem 1.5rem;margin-top:.9rem;box-shadow:0 1px 2px rgba(20,20,20,.06);border:1.5px solid transparent}
+.q.err{border-color:#C9504F}
+.q h3{font-size:1rem;font-weight:600;line-height:1.55}
+.q h3 em{color:#C9504F;font-style:normal;margin-left:.2rem}
+.q .d{margin-top:.3rem;font-size:.86rem;color:var(--tl);white-space:pre-wrap}
+.opts{display:grid;gap:.45rem;margin-top:.9rem}
+.opt{display:flex;gap:.65rem;align-items:flex-start;padding:.7rem .85rem;border:1px solid var(--bd);border-radius:10px;cursor:pointer;background:#fff;font-size:.93rem;line-height:1.5;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--gold)}
+.opt input{margin-top:.25rem;accent-color:var(--dk);width:16px;height:16px;flex:none}
+.opt.on{border-color:var(--dk);background:#FBF7EE}
+.q input[type=text],.q textarea,.nm input{width:100%;margin-top:.9rem;padding:.8rem .9rem;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:.95rem;background:#fff;outline:none}
+.q input[type=text]:focus,.q textarea:focus,.nm input:focus{border-color:var(--dk)}
+.q textarea{min-height:120px;resize:vertical;line-height:1.7}
+.cnt{text-align:right;font-size:.78rem;color:var(--tl);margin-top:.3rem}
+.cnt.over{color:#C9504F}
+.emsg{display:none;margin-top:.5rem;font-size:.82rem;color:#C9504F}
+.q.err .emsg{display:block}
+.nm{background:var(--wh);border-radius:14px;padding:1.3rem 1.5rem;margin-top:.9rem}
+.nm label{font-weight:600;font-size:.95rem}
+.nm small{display:block;color:var(--tl);font-size:.82rem}
+.foot{margin-top:2rem;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.btn{min-width:220px;padding:1rem 2rem;border:0;border-radius:999px;background:var(--gold);color:var(--dk);font:700 1rem Pretendard,sans-serif;cursor:pointer}
+.btn:hover{background:var(--gold2,#D8C596)}
+.btn[disabled]{opacity:.6;cursor:default}
+.alert{display:none;padding:.9rem 1rem;border-radius:10px;background:#FBEDED;color:#8A2E3B;font-size:.9rem;width:100%;text-align:center}
+.alert.on{display:block}
+.msg{text-align:center;padding:4rem 1rem}
+.msg h2{font-size:1.3rem;margin-bottom:.6rem}
+.msg p{color:var(--ts)}
+.done-ic{width:56px;height:56px;border-radius:50%;background:var(--dk);color:var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.6rem}
+@media(max-width:600px){.hd{padding:1.6rem 1.3rem}.q,.intro{padding:1.2rem 1.15rem}}
+.intro b,.d b,.sec p b{font-weight:700;color:var(--dk)}
+/* 가로선 단계 선택 */
+.scale{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);margin:1.4rem .2rem .2rem}
+.scale::before{content:'';position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));top:11px;height:2px;background:rgba(20,20,20,.15)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:.55rem;cursor:pointer;text-align:center;font-size:.84rem;line-height:1.4;color:var(--ts);padding:0 .2rem}
+.st input{position:absolute;opacity:0;pointer-events:none}
+.st i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(20,20,20,.25);background:#fff;transition:all .15s;position:relative;z-index:1}
+.st:hover i{border-color:var(--gold)}
+.st.on i{border-color:var(--dk);background:var(--dk);box-shadow:inset 0 0 0 4px #fff}
+.st.on span{color:var(--dk);font-weight:600}
+@media(max-width:480px){.st{font-size:.76rem}}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.two .opt{align-items:center;padding:.65rem .75rem;font-size:.9rem}
+.opts.two .opt input{margin-top:0}
+/* 첨부 PDF */
+.att{display:flex;align-items:center;gap:1rem;background:#1F3A5F;color:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:1.1rem 1.3rem;margin-bottom:1.1rem;text-decoration:none;box-shadow:0 6px 18px rgba(31,58,95,.28);transition:transform .15s,box-shadow .15s}
+.att:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,58,95,.36)}
+.att-ic{flex:none;width:46px;height:46px;border-radius:10px;background:var(--gold);color:#141414;display:flex;align-items:center;justify-content:center;font:700 .74rem 'Inter Tight',sans-serif;letter-spacing:.08em}
+.att-t{flex:1;display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.att-t small{font-size:.78rem;color:#E9DCB8}
+.att-t b{font-size:1rem;font-weight:600;color:#fff}
+.att-go{flex:none;font-size:.85rem;color:#E2CD94;font-weight:600;transition:transform .2s}.att:hover .att-go{transform:translateX(4px)}
+.rt{white-space:normal}
+.rt b,.sec-d b{font-weight:700;color:var(--dk)}
+.rt .hl{color:#9A7B3C;font-weight:600}
+.rt ul,.rt ol{margin:.35rem 0 .35rem 1.3rem;padding:0}.rt li{margin:.15rem 0}
+.rt blockquote{margin:.6rem 0;padding:.6rem .9rem;border-left:3px solid var(--gold,#C9B37E);background:rgba(201,179,126,.12);border-radius:0 8px 8px 0}
+.rt h4,.rte-area h4{font-size:1rem;font-weight:700;color:#141414;margin:.2rem 0 .4rem;line-height:1.5}
+.blk{border-radius:12px;padding:.9rem 1.1rem;margin:.7rem 0}
+.blk>:first-child{margin-top:0}.blk>:last-child{margin-bottom:0}
+.blk.c-cream{background:#F7F2E7}
+.blk.c-gold{background:rgba(201,179,126,.16);border-left:3px solid var(--gold,#C9B37E);border-radius:0 12px 12px 0}
+.blk.c-gray{background:#F0EFEC}
+.blk.c-blue{background:#EAF0F7}
+.blk.c-dark{background:#1E1E1E;color:#EDE6D6}.blk.c-dark b,.blk.c-dark h4{color:#fff}.blk.c-dark .hl{color:#D9C38F}
+</style></head><body>
+<div class="top"><a href="index.html" data-site="name"></a></div>
+<main class="wrap" id="app"><div class="msg"><p>설문을 불러오는 중…</p></div></main>
+<script>
+const SU=SITE.db.url,SK=SITE.db.key;
+const esc=t=>(t==null?'':String(t)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+const md=t=>esc(t).replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>');
+/* 서식 텍스트: 저장은 허용 태그만 남긴 HTML, 예전 **굵게** 텍스트도 호환 */
+const rtIsHtml=t=>/<\/?(b|i|u|br|div|ul|ol|li|span|blockquote|h4)\b/i.test(t||'');
+const mdToHtml=t=>esc(t||'').replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function rtClean(html){
+  const doc=new DOMParser().parseFromString('<div>'+(html||'')+'</div>','text/html');
+  const OK={B:'b',STRONG:'b',I:'i',EM:'i',U:'u',BR:'br',DIV:'div',P:'div',UL:'ul',OL:'ol',LI:'li',BLOCKQUOTE:'blockquote',H4:'h4',H3:'h4',H2:'h4'};
+  const walk=n=>{let o='';n.childNodes.forEach(c=>{
+    if(c.nodeType===3){o+=esc(c.nodeValue);return;}if(c.nodeType!==1||/^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT|SVG)$/i.test(c.tagName))return;
+    const tg=c.tagName,inner=walk(c),st=c.getAttribute('style')||'';
+    if(tg==='SPAN'&&c.classList.contains('hl')||tg==='FONT'&&c.getAttribute('color')||!OK[tg]&&/color\s*:/.test(st)){o+=`<span class="hl">${inner}</span>`;return;}
+    if(tg==='DIV'&&c.classList.contains('blk')){const cc=['cream','gold','gray','blue','dark'].find(k=>c.classList.contains('c-'+k))||'cream';o+=`<div class="blk c-${cc}">${inner}</div>`;return;}
+    if(!OK[tg]){o+=/font-weight\s*:\s*(bold|[6-9]00)/.test(st)?`<b>${inner}</b>`:inner;return;}
+    o+=OK[tg]==='br'?'<br>':`<${OK[tg]}>${inner}</${OK[tg]}>`;});return o;};
+  const out=walk(doc.body.firstChild).replace(/^(<div><br><\/div>)+|(<div><br><\/div>)+$/g,'');
+  return out.replace(/<[^>]+>|&nbsp;|\s/g,'')?out:'';
+}
+const rich=t=>rtIsHtml(t)?`<div class="rt">${rtClean(t)}</div>`:md(t);
+
+const rpc=(fn,body)=>fetch(SU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'오류가 발생했습니다.');return j;});
+const msg=(h,p,ic)=>{app.innerHTML=`<div class="msg">${ic?`<div class="done-ic">${ic}</div>`:''}<h2>${h}</h2><p>${p||''}</p></div>`;scrollTo(0,0);};
+const W='일월화수목금토';
+const fmtDl=d=>{const x=new Date(d);return `${x.getFullYear()}. ${x.getMonth()+1}. ${x.getDate()}. (${W[x.getDay()]}) ${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`;};
+let S=null;
+async function init(){
+  const sid=window.SID||new URLSearchParams(location.search).get('s');
+  if(!sid)return msg('설문 주소가 올바르지 않습니다','받으신 링크를 다시 확인해 주세요.');
+  try{S=await rpc('ev_public_survey',{sid});}catch(e){return msg('설문을 불러오지 못했습니다',esc(e.message));}
+  if(!S)return msg('설문을 찾을 수 없습니다','받으신 링크를 다시 확인해 주세요.');
+  document.title=S.title+' — '+SITE.nameKo;
+  if(!S.is_open)return msg('마감된 설문입니다','참여해 주셔서 감사합니다.');
+  render();
+}
+function render(){
+  let h=`<div class="hd">${S.salon_no?`<div class="ses">${esc(SITE.sessionLabel(S.salon_no).toUpperCase())}</div>`:''}<h1>${esc(S.title)}</h1>${S.deadline?`<div class="dl">제출 마감 · ${fmtDl(S.deadline)}</div>`:''}</div>`;
+  const A=S.attach||{};if(A.url)h+=`<a class="att" href="${esc(A.url)}" target="_blank" rel="noopener"><span class="att-ic">PDF</span><span class="att-t"><small>설문 전에 먼저 읽어 주세요</small><b>${esc(A.title||'리딩북')}</b></span><span class="att-go">열기 →</span></a>`;
+  if(S.intro)h+=`<div class="intro">${rich(S.intro)}</div>`;
+  h+='<form id="f" novalidate>';
+  if(S.ask_name)h+=`<div class="nm"><label for="nm">이름 <small>선택 입력 · 비워 두면 익명으로 제출됩니다</small></label><input id="nm" maxlength="50"></div>`;
+  (S.questions||[]).forEach(q=>{
+    if(q.type==='section'){h+=`<div class="sec"><h2>${esc(q.title)}</h2>${q.desc?`<div class="sec-d">${rich(q.desc)}</div>`:''}</div>`;return;}
+    h+=`<div class="q" data-id="${q.id}"><h3>${esc(q.title)}${q.required?'<em>*</em>':''}</h3>${q.desc?`<div class="d">${rich(q.desc)}</div>`:''}`;
+    if(q.type==='radio'||q.type==='checkbox'){
+      const t=q.type==='radio'?'radio':'checkbox';
+      if(q.type==='checkbox'&&q.max)h+=`<div class="d">최대 ${q.max}개까지 고를 수 있습니다.</div>`;
+      if(q.type==='radio'&&q.scale)h+=`<div class="scale" style="--n:${(q.options||[]).length}">${(q.options||[]).map((o,k)=>`<label class="st"><input type="radio" name="${q.id}" value="${esc(o)}"><i></i><span>${esc(o)}</span></label>`).join('')}</div>`;
+      else h+=`<div class="opts${Math.max(0,...(q.options||[]).map(o=>o.length))<=20?' two':''}">${(q.options||[]).map(o=>`<label class="opt"><input type="${t}" name="${q.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
+    }else if(q.type==='short'){h+=`<input type="text" name="${q.id}" ${q.limit?`maxlength="${q.limit}"`:''} placeholder="답변을 입력하세요">`;}
+    else{h+=`<textarea name="${q.id}" ${q.limit?`maxlength="${q.limit}"`:''} placeholder="답변을 입력하세요"></textarea>${q.limit?`<div class="cnt"><span>0</span> / ${q.limit}자</div>`:''}`;}
+    h+=`<div class="emsg">응답이 필요한 문항입니다.</div></div>`;
+  });
+  h+=`<div class="foot"><div class="alert" id="al"></div><button class="btn" id="sb">제출하기</button></div></form>`;
+  app.innerHTML=h;
+  const f=document.getElementById('f');
+  f.addEventListener('change',e=>{
+    const inp=e.target;if(inp.type!=='radio'&&inp.type!=='checkbox')return;
+    const q=(S.questions||[]).find(x=>x.id===inp.name);
+    if(inp.type==='checkbox'&&q&&q.max){const on=f.querySelectorAll(`input[name="${inp.name}"]:checked`);if(on.length>q.max){inp.checked=false;alert(`최대 ${q.max}개까지 고를 수 있습니다.`);}}
+    f.querySelectorAll(`input[name="${inp.name}"]`).forEach(x=>(x.closest('.opt')||x.closest('.st')).classList.toggle('on',x.checked));
+    inp.closest('.q').classList.remove('err');
+  });
+  f.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'){const c=t.parentElement.querySelector('.cnt span');if(c)c.textContent=t.value.length;}if(t.value.trim())t.closest('.q')?.classList.remove('err');});
+  f.addEventListener('submit',submit);
+}
+async function submit(e){
+  e.preventDefault();const f=e.target,al=document.getElementById('al'),sb=document.getElementById('sb');al.classList.remove('on');
+  const ans={};let first=null;
+  (S.questions||[]).filter(q=>q.type!=='section').forEach(q=>{
+    let v;
+    if(q.type==='radio')v=(f.querySelector(`input[name="${q.id}"]:checked`)||{}).value||'';
+    else if(q.type==='checkbox')v=[...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>x.value);
+    else v=(f.querySelector(`[name="${q.id}"]`).value||'').trim();
+    const empty=Array.isArray(v)?(!v.length||(q.requireAll&&v.length<(q.options||[]).length)):!v;
+    const box=f.querySelector(`.q[data-id="${q.id}"]`);
+    if(q.required&&empty){box.classList.add('err');first=first||box;}else box.classList.remove('err');
+    if(!empty)ans[q.id]=v;
+  });
+  if(first){al.textContent='응답이 필요한 문항이 있습니다.';al.classList.add('on');first.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  sb.disabled=true;sb.textContent='제출 중…';
+  try{
+    await rpc('ev_submit_survey',{sid:S.id,name:(document.getElementById('nm')||{}).value||'',answers:ans});
+    msg('제출되었습니다','소중한 질문 감사합니다. 세션에서 만나요.','✓');
+  }catch(err){al.textContent=/[가-힣]/.test(err.message)?err.message:'제출 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.';al.classList.add('on');sb.disabled=false;sb.textContent='제출하기';}
+}
+init();
+</script>
+</body></html>

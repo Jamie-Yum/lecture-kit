@@ -1,0 +1,3 @@
+.claude/
+*.local.*
+setup.local.sql
